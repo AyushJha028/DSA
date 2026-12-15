@@ -5,18 +5,27 @@ public:
     int n;
     vector<vector<int>> directions{{1,0},{0,1},{-1,0},{0,-1}};
     
-    void dfs(vector<vector<int>>& land, int i,int j, int& r2, int& c2){
-        land[i][j] = 0;
+    void bfs(vector<vector<int>>& land, int i,int j, int& r2, int& c2){
+        queue<pair<int,int>> q;
+        q.push({i,j});
 
-        r2 = max(r2,i);
-        c2 = max(c2,j); 
+        while(! q.empty()){
+            auto p = q.front();
+            q.pop();
 
-        for(auto& dir:directions){
-            int i_ = i + dir[0];
-            int j_ = j + dir[1];
+            r2 = max(r2,p.first);
+            c2 = max(c2,p.second);
 
-            if(i_ >= 0 && i_<m && j_>=0 && j_<n && land[i_][j_] == 1){
-                dfs(land,i_,j_,r2,c2);
+            for(auto& dir: directions){
+
+                int i_ =  p.first + dir[0];
+                int j_ =  p.second + dir[1];
+                
+                if(i_ >= 0 && i_ < m && j_>=0 && j_ < n && land[i_][j_] == 1){
+                    land[i_][j_
+                    ] = 0;
+                    q.push({i_,j_});
+                }
             }
         }
     }
@@ -35,7 +44,7 @@ public:
                     int r2 = i;
                     int c2 = j;
 
-                    dfs(land,r1,c1,r2,c2);
+                    bfs(land,r1,c1,r2,c2);
                     ans.push_back({r1,c1,r2,c2});
                 }
             }
