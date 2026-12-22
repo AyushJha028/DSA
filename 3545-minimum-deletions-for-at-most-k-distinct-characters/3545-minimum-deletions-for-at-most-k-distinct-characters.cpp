@@ -7,24 +7,12 @@ public:
             mpp[ch - 'a']++;
         }
 
-        vector<int> freq;
-
-        for(int i = 0; i < 26; i++){
-            
-            if(mpp[i] != 0){
-                freq.push_back(mpp[i]);
-            }
-        }
-
-        sort(freq.begin(),freq.end());
-
-        if(freq.size() <= k){
-            return 0;
-        }
         int ans = 0;
 
-        for(int i=0; i < freq.size()-k;i++){
-            ans += freq[i];
+        sort(mpp.begin(), mpp.end());
+
+        for(int i = 0;i < mpp.size() - k; i++){
+            ans += mpp[i];
         }
 
         return ans;
