@@ -3,7 +3,7 @@ public:
     int minLights(vector<int>& lights) {
         int n = lights.size();
 
-        vector<int> diff(n+1,0);
+        vector<int> diff(n,0);
 
         for(int i = 0; i < n; i++){
             if(lights[i] > 0){
