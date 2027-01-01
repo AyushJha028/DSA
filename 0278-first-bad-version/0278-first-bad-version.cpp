@@ -4,19 +4,23 @@
 class Solution {
 public:
     int firstBadVersion(int n) {
-        int low=1;
-        int high=n;
+        int l = 1;
+        int r = n;
+        int ans = -1;
         int mid;
-        int ans=0;
-        while(low< high){
-            mid=low+(high-low)/2;
+
+        while(l <= r){
+            mid = l + (r-l) /2;
+            
             if(isBadVersion(mid)){
-               high=mid;
+                ans = mid;
+                r = mid - 1;
             }
             else{
-                low=mid+1;
+                l = mid + 1;
             }
         }
-        return low;
+
+        return ans;
     }
 };
